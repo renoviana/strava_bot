@@ -5,7 +5,8 @@
 
 Este projeto faz parte do ecossistema `assistant_*` (api, bot, mcp, model,
 promotion, schedule, scrap, ui, util) e dos repos irmãos (`carros_app`,
-`carros_mcp`, `metro_bot`, `soro_bot`, `posto_bot`, `strava_bot`, `weednotifier`).
+`carros_mcp`, `metro_bot`, `soro_bot`, `posto_bot`, `strava_bot`, `weednotifier`,
+`alexa_service`, `site_podas`, `garagem_app`, `viagem_app`).
 As regras abaixo são comuns a todos. As seções seguintes deste arquivo
 acrescentam regras específicas deste projeto; em conflito, vale a mais restritiva.
 
@@ -96,6 +97,19 @@ acrescentam regras específicas deste projeto; em conflito, vale a mais restriti
    - Preveja o ajuste: no plano da tarefa atual, quando couber, ou num plano
      próprio proposto na mesma entrega.
    - Nunca encerre a tarefa só registrando que a falha é pré-existente.
+9. **Toda API segue o padrão de APIs REST** (desde 2026-12-10):
+   `assistant_api/docs/padrao-api.md`.
+   - Rotas em `/api/v1/<recurso-plural-kebab>`, em português.
+   - Erros em Problem Details (RFC 9457) com `trace_id`, por handler global.
+   - Status corretos, sem 200 com erro no corpo.
+   - Coleções paginadas (`page`/`page_size`) com envelope.
+   - JSON em snake_case.
+   - OpenAPI gerado do código.
+   - Negar por padrão, CORS restrito e nada sensível na URL.
+   - API nova nasce no padrão. As existentes migram inteiras, uma por vez,
+     junto com todos os consumidores, cada uma com plano próprio.
+   - Exceções (webhooks, OAuth/Alexa, páginas HTML) e o checklist de rota
+     ficam no próprio padrão.
 
 > **Regra de ouro:** nunca altere código sem plano aprovado. Nunca finalize sem
 > testes passando, docs atualizadas, projetos relacionados consistentes, cada coisa
