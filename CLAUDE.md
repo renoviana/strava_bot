@@ -4,7 +4,7 @@
 ## Regras do ecossistema Assistant (valem para qualquer alteração)
 
 Este projeto faz parte do ecossistema `assistant_*` (api, bot, mcp, model,
-promotion, schedule, scrap, ui, util) e dos repos irmãos (`carros_app`,
+promotion, schedule, scrap, util) e dos repos irmãos (`carros_app`,
 `carros_mcp`, `metro_bot`, `soro_bot`, `posto_bot`, `strava_bot`, `weednotifier`,
 `alexa_service`, `site_podas`, `garagem_app`, `viagem_app`).
 As regras abaixo são comuns a todos. As seções seguintes deste arquivo
@@ -70,7 +70,6 @@ acrescentam regras específicas deste projeto; em conflito, vale a mais restriti
      - infra transversal (segredos, mensageria, erro, histórico) é do
        `assistant_util`.
    - `api`, `bot`, `mcp` e `schedule` só orquestram e aplicam regra de negócio.
-     `assistant_ui` só consome a API.
    - Publicar ou enviar (Telegram, Bluesky, Discord) não é extração. Compor
      mídia (vídeo, mosaico, PDF em imagem, upload em CDN) também não: é do
      serviço que usa, e dependência pesada de um serviço só fica fora da base.
