@@ -109,6 +109,19 @@ acrescentam regras específicas deste projeto; em conflito, vale a mais restriti
      junto com todos os consumidores, cada uma com plano próprio.
    - Exceções (webhooks, OAuth/Alexa, páginas HTML) e o checklist de rota
      ficam no próprio padrão.
+10. **Todo domínio e serviço publicado segue o padrão do nginx** (desde
+    2026-12-28). O único nginx de borda é o `assistant_api/nginx/nginx.conf`.
+    - Porta 80 só com o desafio do Let's Encrypt e `301` para HTTPS.
+    - Bloco 443 próprio, com certificado do próprio domínio (com e sem `www`).
+    - HSTS (300 no começo, depois 604800), `nosniff`, `X-Frame-Options
+      SAMEORIGIN` e `Referrer-Policy`, repetidos em `location` com `add_header`
+      próprio e sem duplicar o que o app já manda.
+    - `limit_req zone=login` em toda rota de login, e só as rotas necessárias
+      expostas.
+    - Serviço com `expose`, nunca `ports`; upstream pelo nome na `webnet`.
+    - Domínio novo: certbot antes do bloco 443, e a tarefa só termina em HTTPS.
+    - `nginx -t` no servidor antes do push e `tests/test_nginx_<nome>.py`.
+    - Detalhes, exceções e pendências na regra 10 do `CLAUDE.md` da pasta raiz.
 
 > **Regra de ouro:** nunca altere código sem plano aprovado. Nunca finalize sem
 > testes passando, docs atualizadas, projetos relacionados consistentes, cada coisa
